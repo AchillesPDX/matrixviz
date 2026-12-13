@@ -46,6 +46,20 @@
   </esp-web-install-button>
 </p>
 
+<h2>Then send it your music (Windows)</h2>
+<ol>
+  <li>On the PC that plays your music, download
+  <a href="https://github.com/AchillesPDX/matrixviz/releases/latest/download/matrixviz-sender.exe">matrixviz-sender.exe</a>
+  and open it. It installs itself (no administrator needed) and starts.</li>
+  <li>Windows may say <b>"Windows protected your PC"</b> because the app isn't signed: click <b>More info</b>, then
+  <b>Run anyway</b>. If Windows asks whether to allow it on networks, allow <b>private</b> networks.</li>
+  <li>Play some music. The display starts dancing within a second or two. The sender sits in the taskbar by the clock
+  (maybe under the ^ arrow): click it to see what it's doing, pause it, open the display's page, or uninstall it.</li>
+</ol>
+<p class="soft">It finds displays on your network by itself and sends sound only while something plays and a display
+wants it. It starts with Windows. The PC and the display need to be on the same network (not a guest network).
+A Mac sender is coming.</p>
+
 <h2>If it doesn't work</h2>
 <ul>
   <li><b>The board isn't in the list:</b> try another USB cable or port. On Windows, give it a minute after plugging in
@@ -53,6 +67,8 @@
   <li><b>It can't connect, or stops partway:</b> put the board into its install mode by hand. Hold the <b>BOOT</b>
   button, press and let go of <b>RESET</b>, then let go of BOOT. Click Install again. When it's done, press RESET once.</li>
   <li><b>The display stays dark afterwards:</b> press RESET, or unplug it and plug it back in.</li>
+  <li><b>The display says it's waiting for music:</b> check the sender's icon by the clock. "Looking for a display" means
+  the PC can't see it: both must be on the same network, and a "guest" network usually keeps them apart.</li>
 </ul>
 
 <h2>After installing</h2>

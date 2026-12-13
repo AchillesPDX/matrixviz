@@ -22,6 +22,9 @@ Or, on a board that has Adafruit's drag-and-drop installer: each release carries
 onto the MATRXS3BOOT drive that appears. The display then walks you through three steps on its own screen (layout,
 colors, Wi-Fi from your phone). After that it finds updates itself and asks on its phone page before installing.
 
+Music from a Windows PC: download `matrixviz-sender.exe` from the latest release and open it; it installs itself
+and sits in the tray. (The web installer page explains the "Windows protected your PC" step.)
+
 Factory reset: hold UP while plugging the display in, or use "Start over" on its phone page.
 
 ## License
