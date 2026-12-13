@@ -15,7 +15,10 @@ This repository holds the releases only. See [Releases](../../releases).
 
 ## Installing
 
-Each release carries `matrix-display.uf2`. First install: double-press the board's reset button and drag the file
+**Easiest: the web installer** at https://achillespdx.github.io/matrixviz/ (Chrome or Edge on a computer, a USB-C
+cable). It erases the board and installs everything, including the drag-and-drop installer below.
+
+Or, on a board that has Adafruit's drag-and-drop installer: each release carries `matrix-display.uf2`. First install: double-press the board's reset button and drag the file
 onto the MATRXS3BOOT drive that appears. The display then walks you through three steps on its own screen (layout,
 colors, Wi-Fi from your phone). After that it finds updates itself and asks on its phone page before installing.
 

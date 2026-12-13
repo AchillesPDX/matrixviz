@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install matrixviz</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { color-scheme: dark; --ink: #e6f1f5; --soft: #8fa9b5; --line: #1d3340; --food: #ffcd6e; }
+  body { font: 17px/1.5 system-ui, sans-serif; background: #071019; color: var(--ink); max-width: 38em; margin: 2em auto; padding: 0 1.2em; }
+  h1 { margin-bottom: .2em; } h2 { margin-top: 1.8em; font-size: 1.15em; }
+  .soft, small { color: var(--soft); }
+  ol li { margin: .45em 0; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 1em 1.2em; margin: 1.2em 0; }
+  esp-web-install-button button, .button { font: inherit; font-weight: 600; background: #2d7ff9; color: #fff; border: 0; border-radius: 9px; padding: .8em 1.6em; cursor: pointer; }
+  .warn { color: var(--food); }
+  a { color: #7cc4ff; }
+  code { background: #0f1f2b; padding: .1em .35em; border-radius: 4px; }
+</style>
+
+<h1>matrixviz</h1>
+<p class="soft">Music visualizer firmware for the Adafruit MatrixPortal S3 with two 64x32 LED panels.
+<span id="ver"></span></p>
+
+<div class="box">
+  <p><b>You need:</b> a computer with <b>Chrome</b> or <b>Edge</b> (Windows, Mac or Linux; not a phone, not Safari or
+  Firefox) and a USB-C cable that carries data (some charging cables don't).</p>
+  <p class="warn">Installing erases everything on the board first, including Transit Tracker or any other firmware
+  and its settings.</p>
+</div>
+
+<h2>Install</h2>
+<ol>
+  <li>Plug the MatrixPortal into the computer with the USB-C cable. The panels can stay connected.</li>
+  <li>Click <b>Install matrixviz</b> below, pick the board in the list that pops up (it's usually called
+  "USB JTAG/serial debug unit" or has "MatrixPortal" or "ESP32-S3" in its name) and click <b>Connect</b>.</li>
+  <li>Choose <b>Install</b>. It takes about two minutes; leave the cable plugged in until it says it's done.</li>
+  <li>Unplug the board, connect its normal power, and follow the display: it asks about the screen, then the colors,
+  then shows a QR code to scan with your phone to connect it to your Wi-Fi.</li>
+</ol>
+
+<p>
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">Install matrixviz</button>
+    <span slot="unsupported" class="warn">This browser can't install it. Open this page in Chrome or Edge on a computer.</span>
+    <span slot="not-allowed" class="warn">The installer only works on this page's https:// address.</span>
+  </esp-web-install-button>
+</p>
+
+<h2>If it doesn't work</h2>
+<ul>
+  <li><b>The board isn't in the list:</b> try another USB cable or port. On Windows, give it a minute after plugging in
+  the first time.</li>
+  <li><b>It can't connect, or stops partway:</b> put the board into its install mode by hand. Hold the <b>BOOT</b>
+  button, press and let go of <b>RESET</b>, then let go of BOOT. Click Install again. When it's done, press RESET once.</li>
+  <li><b>The display stays dark afterwards:</b> press RESET, or unplug it and plug it back in.</li>
+</ul>
+
+<h2>After installing</h2>
+<ul>
+  <li>The display updates itself: its phone page (<code>http://matrixviz.local</code>) shows when a new version is out
+  and installs it when you tap Install.</li>
+  <li>Factory reset: hold UP while plugging the display in, or use "Start over" on its phone page.</li>
+  <li>This installer also puts back the board's drag-and-drop install: double-press RESET and a drive called
+  MATRXS3BOOT appears; drag a <code>matrix-display.uf2</code> from the
+  <a href="https://github.com/AchillesPDX/matrixviz/releases">releases</a> onto it.</li>
+  <li>To go back to Transit Tracker, use Transit Tracker's own web installer.</li>
+</ul>
+
+<p class="soft"><small>Free for personal, noncommercial use: see the
+<a href="https://github.com/AchillesPDX/matrixviz/blob/main/LICENSE.md">license</a> and
+<a href="https://github.com/AchillesPDX/matrixviz/blob/main/THIRD-PARTY.md">the libraries' licenses</a>.
+The installer is <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</small></p>
+
+<script>
+fetch("manifest.json").then(r => r.json()).then(m => document.getElementById("ver").textContent = "Version " + m.version + ".").catch(() => {});
+</script>
