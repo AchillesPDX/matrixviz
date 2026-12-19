@@ -57,8 +57,24 @@
   (maybe under the ^ arrow): click it to see what it's doing, pause it, open the display's page, or uninstall it.</li>
 </ol>
 <p class="soft">It finds displays on your network by itself and sends sound only while something plays and a display
-wants it. It starts with Windows. The PC and the display need to be on the same network (not a guest network).
-A Mac sender is coming.</p>
+wants it. It starts with Windows. The PC and the display need to be on the same network (not a guest network).</p>
+
+<h2>Or from a Mac</h2>
+<p class="soft">Needs macOS 14.2 (Sonoma) or later, Apple silicon or Intel.</p>
+<ol>
+  <li>Download <a href="https://github.com/AchillesPDX/matrixviz/releases/latest/download/matrixviz-sender-mac.zip">matrixviz-sender-mac.zip</a>
+  and open it (Safari unzips it by itself). Drag <b>matrixviz sender</b> to <b>Applications</b>.</li>
+  <li>Open it. The app isn't signed by Apple yet, so the first time macOS says it was <b>"Not Opened"</b>: click <b>Done</b>.
+  Then open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down to <b>Security</b>, click <b>Open Anyway</b>,
+  enter your password and click <b>Open Anyway</b> again. (Only the first time.)</li>
+  <li>Allow what it asks: <b>finding devices on your local network</b> (to find the display) and <b>recording this
+  computer's audio</b> (to hear what the Mac plays; nothing is recorded or kept). Missed one? System Settings &gt; Privacy
+  &amp; Security &gt; Local Network, or &gt; Screen &amp; System Audio Recording.</li>
+  <li>Four little bars appear in the menu bar. Click them to see what it's doing, pause it, or open the display's page.
+  It starts at login (untick <b>Start at login</b> in its menu to stop that). macOS shows a purple dot while it listens:
+  that's expected.</li>
+</ol>
+<p class="soft">To remove it: untick Start at login, Quit, and drag it from Applications to the Trash.</p>
 
 <h2>If it doesn't work</h2>
 <ul>

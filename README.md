@@ -24,6 +24,8 @@ colors, Wi-Fi from your phone). After that it finds updates itself and asks on i
 
 Music from a Windows PC: download `matrixviz-sender.exe` from the latest release and open it; it installs itself
 and sits in the tray. (The web installer page explains the "Windows protected your PC" step.)
+From a Mac (macOS 14.2 or later): `matrixviz-sender-mac.zip` from the latest release, a menu-bar app; the install
+page walks through macOS's first-open steps.
 
 Factory reset: hold UP while plugging the display in, or use "Start over" on its phone page.
 
