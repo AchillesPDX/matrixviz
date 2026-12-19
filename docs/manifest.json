@@ -1,6 +1,6 @@
 {
   "name": "matrixviz",
-  "version": "2.0.10",
+  "version": "2.0.11",
   "new_install_improv_wait_time": 0,
   "builds": [
     {
