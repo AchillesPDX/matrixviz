@@ -21,6 +21,7 @@ spectrums, lightning, fireworks, lasers, aurora, and more. Everything is drawn o
 <li><a href="#installing">Installing</a></li>
 <li><a href="#first-start">First start</a></li>
 <li><a href="#sending-it-your-music">Sending it your music</a></li>
+<li><a href="#a-microphone-optional">A microphone (optional)</a></li>
 <li><a href="#the-phone-page">The phone page</a></li>
 <li><a href="#the-buttons-on-the-display">The buttons on the display</a></li>
 <li><a href="#when-its-quiet">When it's quiet</a></li>
@@ -37,6 +38,8 @@ spectrums, lightning, fireworks, lasers, aurora, and more. Everything is drawn o
 <li>A <strong>Windows PC</strong> or a <strong>Mac</strong> (macOS 14.2 or later) that plays the music. The sender hears everything the
   computer plays: Spotify, a browser, a game, anything.</li>
 <li>For installing: a computer with <strong>Chrome or Edge</strong> and a <strong>USB-C cable that carries data</strong>.</li>
+<li>Optional: an <strong>I2S microphone</strong> such as the INMP441, so the display can hear music in the room with no computer
+  (see <a href="#a-microphone-optional">A microphone</a>).</li>
 </ul>
 <h2 id="installing">Installing</h2>
 <p>Open the web installer at <strong>https://achillespdx.github.io/matrixviz/</strong> in Chrome or Edge, plug the MatrixPortal into
@@ -70,17 +73,76 @@ devices on your local network and to record this computer's audio (it only liste
 Its icon sits in the menu bar.</p>
 <p>Then play some music: the display starts reacting within a second or two. The sender finds displays on the network
 by itself, and only sends while something is playing.</p>
-<p>Click the sender's icon for its menu:
-- <strong>Status:</strong> whether it's sending, and to which display.
-- <strong>Open (name)'s page:</strong> opens the display's phone page in your browser.
-- <strong>Pause sending.</strong>
-- <strong>Use the USB cable when plugged in</strong> (on by default): see below.
-- <strong>Start with Windows</strong> / <strong>Start at login.</strong>
-- <strong>Uninstall</strong> (Windows), or Quit.</p>
+<p>Click the sender's icon for its menu:</p>
+<ul>
+<li><strong>Status:</strong> whether it's sending, and to which display.</li>
+<li><strong>Open (name)'s page:</strong> opens the display's phone page in your browser.</li>
+<li><strong>Pause sending.</strong></li>
+<li><strong>Use the USB cable when plugged in</strong> (on by default): see below.</li>
+<li><strong>Start with Windows</strong> / <strong>Start at login.</strong></li>
+<li><strong>Uninstall</strong> (Windows), or Quit.</li>
+</ul>
 <p><strong>Poor Wi-Fi? Use the USB cable.</strong> Plug the display into the computer with a USB-C data cable. The sender notices
 it and sends the sound over the cable instead of Wi-Fi, which is completely steady. The display's phone page still
 works over Wi-Fi, and says "over the USB cable" in its status line. Unplug it and the sender goes back to Wi-Fi by itself.
 (A computer's USB port may not supply enough power for full brightness: see the power limit below.)</p>
+<h2 id="a-microphone-optional">A microphone (optional)</h2>
+<p>With a small I2S microphone wired to the board, the display reacts to music playing in the room, with no
+computer at all. A sender always wins: while one plays, the microphone waits, and it takes over about
+a second and a half after the sender stops.</p>
+<p><strong>Which microphone:</strong> a digital I2S MEMS microphone board. The INMP441 is cheap and common (often sold in packs of
+three or five). Adafruit's ICS-43434 and SPH0645 boards work too. Analog microphones (MAX9814, MAX4466, the
+"sound sensor" boards with a blue knob) don't.</p>
+<p><strong>Wiring:</strong> six wires, all to the holes along the bottom edge of the MatrixPortal:</p>
+<table>
+<thead>
+<tr>
+<th>Microphone pin</th>
+<th>MatrixPortal S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VDD (or 3V)</td>
+<td><strong>3V</strong> (never 5V)</td>
+</tr>
+<tr>
+<td>GND</td>
+<td><strong>GND</strong></td>
+</tr>
+<tr>
+<td>SCK (or BCLK)</td>
+<td><strong>A2</strong></td>
+</tr>
+<tr>
+<td>WS (or LRCL)</td>
+<td><strong>A3</strong></td>
+</tr>
+<tr>
+<td>SD (or DOUT)</td>
+<td><strong>A4</strong></td>
+</tr>
+<tr>
+<td>L/R (or SEL)</td>
+<td><strong>A1</strong>, or GND</td>
+</tr>
+</tbody>
+</table>
+<p>Keep the wires short (under about 15 cm), and solder them if you can: jumper wires tend to crackle. The microphone
+hears through a tiny hole (on the INMP441, on the side opposite the chip): point it at the room, not into the
+frame.</p>
+<p><strong>Turning it on:</strong> phone page &gt; Settings &gt; <strong>Microphone</strong>:</p>
+<ul>
+<li><strong>Listen with a microphone:</strong> on or off.</li>
+<li><strong>Automatic gain</strong> (on by default): turns the microphone up or down by itself so loud and quiet rooms both fill the
+  screen. The Gain slider then shows the gain it picked.</li>
+<li><strong>Gain:</strong> a fixed gain (0 to 48 dB), used when Automatic gain is off.</li>
+<li><strong>Ignore sounds quieter than:</strong> anything quieter counts as silence, so a fan or the fridge doesn't keep the
+  scenes awake and the clock can come up. Raise it if the clock never appears in a quiet room; lower it if quiet
+  music isn't heard.</li>
+</ul>
+<p>Below them, a line shows how loud the room is right now. <em>No sound from the microphone</em> means it isn't wired
+right. Most often the cause is SCK, WS and SD mixed up, or VDD not on 3V.</p>
 <h2 id="the-phone-page">The phone page</h2>
 <p>Open the display's address (such as http://matrixviz.local) on any phone or computer on the same network. It has
 two tabs.</p>
@@ -103,7 +165,8 @@ two tabs.</p>
   <em>Clock and weather</em>, <em>"Play some music"</em>, or <em>Dark</em>.</li>
 <li><strong>Town or ZIP code</strong> for the weather, <strong>°F/°C</strong>, and <strong>12-hour/24-hour</strong> time.</li>
 <li><strong>Sleep when the PC is off:</strong> the screen goes dark after the sender's computer has been asleep or off for this
-  long, and wakes as soon as it's back. Never, 1, 5, 15 or 30 minutes, or an hour.</li>
+  long, and wakes as soon as it's back. Never, 1, 5, 15 or 30 minutes, or an hour. With the microphone on, the room
+  must have been quiet that long too.</li>
 <li><strong>Name:</strong> the display's name and address (letters, digits and dashes). Two displays with the same name: the
   second one becomes <em>name-2</em>.</li>
 <li><strong>Set up the screen layout</strong> and <strong>Panel colors:</strong> the same as the first-start steps.</li>
@@ -113,6 +176,7 @@ two tabs.</p>
   Wi-Fi during the test and comes back after it.</li>
 <li><strong>Wi-Fi:</strong> change the network. If the display can't join the new one within about 30 seconds, it goes back to the
   old one.</li>
+<li><strong>Microphone:</strong> see <a href="#a-microphone-optional">A microphone</a>.</li>
 <li><strong>Firmware:</strong> the version, and <strong>Check for updates</strong>.</li>
 <li><strong>Start over:</strong> a factory reset. It clears Wi-Fi and every setting; the display starts like new.</li>
 </ul>
@@ -262,6 +326,8 @@ damaged download is refused, and the display keeps the version it has.</p>
 <li><strong>New Wi-Fi network:</strong> hold DOWN for 1.5 seconds to start the setup hotspot again, or change it in Settings.</li>
 <li><strong>The beat counts half the tempo on fast songs:</strong> above about 150 BPM the display counts every other beat on
   purpose, which keeps the flashes on real beats.</li>
+<li><strong>The scenes never go quiet with the microphone on:</strong> raise <em>Ignore sounds quieter than</em> (Settings &gt;
+  Microphone) a few dB above the room level shown under it.</li>
 <li><strong>Reinstall from scratch:</strong> the web installer works any time, also over firmware that won't start.</li>
 </ul>
 <p><small>matrixviz is free for personal, noncommercial use: see the

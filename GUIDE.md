@@ -10,6 +10,7 @@ spectrums, lightning, fireworks, lasers, aurora, and more. Everything is drawn o
 - [Installing](#installing)
 - [First start](#first-start)
 - [Sending it your music](#sending-it-your-music)
+- [A microphone (optional)](#a-microphone-optional)
 - [The phone page](#the-phone-page)
 - [The buttons on the display](#the-buttons-on-the-display)
 - [When it's quiet](#when-its-quiet)
@@ -26,6 +27,8 @@ spectrums, lightning, fireworks, lasers, aurora, and more. Everything is drawn o
 - A **Windows PC** or a **Mac** (macOS 14.2 or later) that plays the music. The sender hears everything the
   computer plays: Spotify, a browser, a game, anything.
 - For installing: a computer with **Chrome or Edge** and a **USB-C cable that carries data**.
+- Optional: an **I2S microphone** such as the INMP441, so the display can hear music in the room with no computer
+  (see [A microphone](#a-microphone-optional)).
 
 ## Installing
 
@@ -69,6 +72,7 @@ Then play some music: the display starts reacting within a second or two. The se
 by itself, and only sends while something is playing.
 
 Click the sender's icon for its menu:
+
 - **Status:** whether it's sending, and to which display.
 - **Open (name)'s page:** opens the display's phone page in your browser.
 - **Pause sending.**
@@ -80,6 +84,44 @@ Click the sender's icon for its menu:
 it and sends the sound over the cable instead of Wi-Fi, which is completely steady. The display's phone page still
 works over Wi-Fi, and says "over the USB cable" in its status line. Unplug it and the sender goes back to Wi-Fi by itself.
 (A computer's USB port may not supply enough power for full brightness: see the power limit below.)
+
+## A microphone (optional)
+
+With a small I2S microphone wired to the board, the display reacts to music playing in the room, with no
+computer at all. A sender always wins: while one plays, the microphone waits, and it takes over about
+a second and a half after the sender stops.
+
+**Which microphone:** a digital I2S MEMS microphone board. The INMP441 is cheap and common (often sold in packs of
+three or five). Adafruit's ICS-43434 and SPH0645 boards work too. Analog microphones (MAX9814, MAX4466, the
+"sound sensor" boards with a blue knob) don't.
+
+**Wiring:** six wires, all to the holes along the bottom edge of the MatrixPortal:
+
+| Microphone pin | MatrixPortal S3 |
+|---|---|
+| VDD (or 3V) | **3V** (never 5V) |
+| GND | **GND** |
+| SCK (or BCLK) | **A2** |
+| WS (or LRCL) | **A3** |
+| SD (or DOUT) | **A4** |
+| L/R (or SEL) | **A1**, or GND |
+
+Keep the wires short (under about 15 cm), and solder them if you can: jumper wires tend to crackle. The microphone
+hears through a tiny hole (on the INMP441, on the side opposite the chip): point it at the room, not into the
+frame.
+
+**Turning it on:** phone page > Settings > **Microphone**:
+
+- **Listen with a microphone:** on or off.
+- **Automatic gain** (on by default): turns the microphone up or down by itself so loud and quiet rooms both fill the
+  screen. The Gain slider then shows the gain it picked.
+- **Gain:** a fixed gain (0 to 48 dB), used when Automatic gain is off.
+- **Ignore sounds quieter than:** anything quieter counts as silence, so a fan or the fridge doesn't keep the
+  scenes awake and the clock can come up. Raise it if the clock never appears in a quiet room; lower it if quiet
+  music isn't heard.
+
+Below them, a line shows how loud the room is right now. *No sound from the microphone* means it isn't wired
+right. Most often the cause is SCK, WS and SD mixed up, or VDD not on 3V.
 
 ## The phone page
 
@@ -106,7 +148,8 @@ The line at the top says whether the display hears music, and from which sender.
   *Clock and weather*, *"Play some music"*, or *Dark*.
 - **Town or ZIP code** for the weather, **°F/°C**, and **12-hour/24-hour** time.
 - **Sleep when the PC is off:** the screen goes dark after the sender's computer has been asleep or off for this
-  long, and wakes as soon as it's back. Never, 1, 5, 15 or 30 minutes, or an hour.
+  long, and wakes as soon as it's back. Never, 1, 5, 15 or 30 minutes, or an hour. With the microphone on, the room
+  must have been quiet that long too.
 - **Name:** the display's name and address (letters, digits and dashes). Two displays with the same name: the
   second one becomes *name-2*.
 - **Set up the screen layout** and **Panel colors:** the same as the first-start steps.
@@ -116,6 +159,7 @@ The line at the top says whether the display hears music, and from which sender.
   Wi-Fi during the test and comes back after it.
 - **Wi-Fi:** change the network. If the display can't join the new one within about 30 seconds, it goes back to the
   old one.
+- **Microphone:** see [A microphone](#a-microphone-optional).
 - **Firmware:** the version, and **Check for updates**.
 - **Start over:** a factory reset. It clears Wi-Fi and every setting; the display starts like new.
 
@@ -346,4 +390,6 @@ Recorded from a real display (128x32) playing music: five seconds of each, at th
 - **New Wi-Fi network:** hold DOWN for 1.5 seconds to start the setup hotspot again, or change it in Settings.
 - **The beat counts half the tempo on fast songs:** above about 150 BPM the display counts every other beat on
   purpose, which keeps the flashes on real beats.
+- **The scenes never go quiet with the microphone on:** raise *Ignore sounds quieter than* (Settings >
+  Microphone) a few dB above the room level shown under it.
 - **Reinstall from scratch:** the web installer works any time, also over firmware that won't start.
