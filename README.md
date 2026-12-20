@@ -1,13 +1,19 @@
 # matrixviz
 
 A music visualizer for HUB75 LED panels on an [Adafruit MatrixPortal S3](https://www.adafruit.com/product/5778)
-(ESP32-S3): two 64x32 panels side by side (128x32) or stacked (64x64). A small sender app on the PC sends what the
-PC is playing over Wi-Fi; the display listens to it and draws everything itself.
+(ESP32-S3): two 64x32 panels side by side (128x32) or stacked (64x64). A small sender app on the PC or Mac sends what the
+computer is playing over Wi-Fi (or the USB cable); the display listens to it and draws everything itself.
 
-- **Scenes:** music fire, spectrum, raindrop pond, firefly swarm, ferrofluid, scrolling spectrum, and a clock with
-  the weather. Each has sliders on the display's own phone page.
+**[Read the user guide](GUIDE.md)** for setting it up and everything it can do.
+
+- **37 scenes** in five groups: meters and analyzers (spectrum, VFD meters, VU meters, oscilloscope, analyzer CRT...),
+  electric and explosive (lightning storm, beat fireworks, laser show, Tesla spectrum, meteor storm...), journeys
+  (synthwave horizon, warp speed, neon tunnel...), nature and calm (music fire, aurora, raindrop pond, jellyfish...),
+  and patterns and games (beat bounce, color grid, Life). Each has its own controls on the display's phone page;
+  mark favorites and let it change scenes on the beat.
 - **When it's quiet:** a clock and the weather over a backdrop that follows the seasons, a few holidays and the
   weather outside (Open-Meteo, no account). Optional sleep while the PC is off.
+- **A beat tracker on the board** finds the tempo, so scenes land their big moments on the beat.
 - **Everything on the board:** its phone page (`http://matrixviz.local`), settings, a button menu, Wi-Fi
   setup from a phone (the open hotspot "matrixviz"), and firmware updates over Wi-Fi.
 
