@@ -116,6 +116,9 @@ frame.
 - **Automatic gain** (on by default): turns the microphone up or down by itself so loud and quiet rooms both fill the
   screen. The Gain slider then shows the gain it picked.
 - **Gain:** a fixed gain (0 to 48 dB), used when Automatic gain is off.
+- **Bass cut** (12 dB to start): turns down everything below about 250 Hz. A room's bass booms (the speakers plus
+  the room itself), and without this it drowns out the mids and highs. Raise it if the spectrum is all bass; 0 turns it
+  off.
 - **Ignore sounds quieter than:** anything quieter counts as silence, so a fan or the fridge doesn't keep the
   scenes awake and the clock can come up. Raise it if the clock never appears in a quiet room; lower it if quiet
   music isn't heard.
