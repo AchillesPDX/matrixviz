@@ -1,5 +1,7 @@
 # matrixviz user guide
 
+*Easier to read, with sharp animations: **https://achillespdx.github.io/matrixviz/guide.html***
+
 matrixviz turns an Adafruit MatrixPortal S3 and two 64x32 LED panels into a music visualizer. A small app on your
 computer (the *sender*) sends it the sound your computer is playing, and the display draws one of 37 scenes from it:
 spectrums, lightning, fireworks, lasers, aurora, and more. Everything is drawn on the display itself.
@@ -141,7 +143,7 @@ About 4 seconds after the music stops, the scene fades into a clock with the wea
 seasons (frost in winter, petals in spring, fireflies in summer, leaves in autumn), a few holidays, and the weather
 outside (rain, snow, storms, fog). Music brings the scene straight back.
 
-<img src="images/clock.png" alt="The clock and weather, with Christmas lights" width="512">
+<img src="docs/images/clock.gif" alt="The clock and weather, with Christmas lights" width="512">
 
 Choose *Clock and weather* (the default),
 *"Play some music"* or *Dark* in Settings.
@@ -160,172 +162,172 @@ Update the sender the same way you installed it: download the new one from the l
 
 ## The scenes
 
-Frames grabbed from a real display (128x32) playing music, enlarged. They move, of course: most react to every beat.
+Recorded from a real display (128x32) playing music: five seconds of each, at the panels' own pixels.
 
 ### Meters and analyzers
 
 **Spectrum:** bars with falling caps and a rippling reflection, one per band of the music.
 
-<img src="images/spectrum.png" alt="Spectrum" width="512">
+<img src="docs/images/spectrum.gif" alt="Spectrum" width="512">
 
 **VFD meters:** an 80s hi-fi display: a segmented spectrum, LO/HI peak meters and a BPM readout, with ghost segments and glow.
 
-<img src="images/vfd.png" alt="VFD meters" width="512">
+<img src="docs/images/vfd.gif" alt="VFD meters" width="512">
 
 **Scrolling spectrum:** the music's history sliding right to left, as a spectrogram, a waveform, or both.
 
-<img src="images/scroller.png" alt="Scrolling spectrum" width="512">
+<img src="docs/images/scroller.gif" alt="Scrolling spectrum" width="512">
 
 **VU meters:** two analog needle meters, low and high.
 
-<img src="images/vu.png" alt="VU meters" width="512">
+<img src="docs/images/vu.gif" alt="VU meters" width="512">
 
 **Analyzer CRT:** the green screen of old test gear: a swept spectrum analyzer and an X-Y plot of the real sound wave.
 
-<img src="images/crt.png" alt="Analyzer CRT" width="512">
+<img src="docs/images/crt.gif" alt="Analyzer CRT" width="512">
 
 **Oscilloscope:** the actual sound wave, with phosphor trails.
 
-<img src="images/scope.png" alt="Oscilloscope" width="512">
+<img src="docs/images/scope.gif" alt="Oscilloscope" width="512">
 
 **Vector display:** glowing vector lines: a 3D landscape of the spectrum rolling toward you, under a turning wireframe shape.
 
-<img src="images/vector.png" alt="Vector display" width="512">
+<img src="docs/images/vector.gif" alt="Vector display" width="512">
 
 **Spectrum shatter:** spectrum bars that burst into shards on the beat and regrow.
 
-<img src="images/shatter.png" alt="Spectrum shatter" width="512">
+<img src="docs/images/shatter.gif" alt="Spectrum shatter" width="512">
 
 **Equalizer city:** each building a band, floors lighting up from the street; beacons on the beat.
 
-<img src="images/city.png" alt="Equalizer city" width="512">
+<img src="docs/images/city.gif" alt="Equalizer city" width="512">
 
 **Heartbeat monitor:** an ECG trace where every beat is a heartbeat, with a beating heart and BPM.
 
-<img src="images/heart.png" alt="Heartbeat monitor" width="512">
+<img src="docs/images/heart.gif" alt="Heartbeat monitor" width="512">
 
 
 ### Electric and explosive
 
 **Lightning storm:** rolling clouds, a bolt on each beat, rain with the loudness.
 
-<img src="images/storm.png" alt="Lightning storm" width="512">
+<img src="docs/images/storm.gif" alt="Lightning storm" width="512">
 
 **Beat fireworks:** a burst the instant a beat lands, in many shapes.
 
-<img src="images/fireworks.png" alt="Beat fireworks" width="512">
+<img src="docs/images/fireworks.gif" alt="Beat fireworks" width="512">
 
 **Meteor storm:** meteors timed to hit on the beat, with flash, shockwave and debris.
 
-<img src="images/meteor.png" alt="Meteor storm" width="512">
+<img src="docs/images/meteor.gif" alt="Meteor storm" width="512">
 
 **Tesla spectrum:** each band's electric arc crackles as high as it is loud; a bolt jumps across on the beat.
 
-<img src="images/tesla.png" alt="Tesla spectrum" width="512">
+<img src="docs/images/tesla.gif" alt="Tesla spectrum" width="512">
 
 **Laser show:** sweeping laser beams through haze, with a beat strobe; the look changes every few beats (floor fan, corner fans, ceiling, side scanners, spinning circle, scissors, laser sheets).
 
-<img src="images/laser.png" alt="Laser show" width="512">
+<img src="docs/images/laser.gif" alt="Laser show" width="512">
 
 **Concert pyro:** flame cannons firing on the beat.
 
-<img src="images/pyro.png" alt="Concert pyro" width="512">
+<img src="docs/images/pyro.gif" alt="Concert pyro" width="512">
 
 **Jacob's ladder:** an arc that strikes, climbs the rods with the beat and snaps.
 
-<img src="images/ladder.png" alt="Jacob's ladder" width="512">
+<img src="docs/images/ladder.gif" alt="Jacob's ladder" width="512">
 
 **Plasma globe:** tendrils of electricity reaching for the glass with the music; the beat touches the glass.
 
-<img src="images/plasma.png" alt="Plasma globe" width="512">
+<img src="docs/images/plasma.gif" alt="Plasma globe" width="512">
 
 **Shockwave mesh:** a glowing rubber-sheet grid that every beat sends a shockwave through.
 
-<img src="images/mesh.png" alt="Shockwave mesh" width="512">
+<img src="docs/images/mesh.gif" alt="Shockwave mesh" width="512">
 
 **Subwoofer:** a speaker cone pumping with the bass, blasting air on the beat.
 
-<img src="images/sub.png" alt="Subwoofer" width="512">
+<img src="docs/images/sub.gif" alt="Subwoofer" width="512">
 
 **Glitch storm:** a clean spectrum that the beat tears apart with digital glitches.
 
-<img src="images/glitch.png" alt="Glitch storm" width="512">
+<img src="docs/images/glitch.gif" alt="Glitch storm" width="512">
 
 
 ### Journeys
 
 **Synthwave horizon:** a striped sun, a rushing grid floor and mountains made of the spectrum.
 
-<img src="images/horizon.png" alt="Synthwave horizon" width="512">
+<img src="docs/images/horizon.gif" alt="Synthwave horizon" width="512">
 
 **Warp speed:** star streaks; the bass sets the speed, the beat jumps to light speed.
 
-<img src="images/warp.png" alt="Warp speed" width="512">
+<img src="docs/images/warp.gif" alt="Warp speed" width="512">
 
 **Night highway:** a drive at night, a street lamp passing on each beat.
 
-<img src="images/highway.png" alt="Night highway" width="512">
+<img src="docs/images/highway.gif" alt="Night highway" width="512">
 
 **Neon tunnel:** neon rings rushing past, one per beat.
 
-<img src="images/tunnel.png" alt="Neon tunnel" width="512">
+<img src="docs/images/tunnel.gif" alt="Neon tunnel" width="512">
 
 **Light racers:** neon trails that turn on the beat.
 
-<img src="images/racers.png" alt="Light racers" width="512">
+<img src="docs/images/racers.gif" alt="Light racers" width="512">
 
 **Black hole:** a swirling accretion disk around a black hole.
 
-<img src="images/hole.png" alt="Black hole" width="512">
+<img src="docs/images/hole.gif" alt="Black hole" width="512">
 
 
 ### Nature and calm
 
 **Music fire:** flames that leap with the music.
 
-<img src="images/inferno.png" alt="Music fire" width="512">
+<img src="docs/images/inferno.gif" alt="Music fire" width="512">
 
 **Raindrop pond:** every beat drops a stone, every new sound a raindrop; ripples spread and cross.
 
-<img src="images/pond.png" alt="Raindrop pond" width="512">
+<img src="docs/images/pond.gif" alt="Raindrop pond" width="512">
 
 **Firefly swarm:** fireflies that flare with their band of the music.
 
-<img src="images/fireflies.png" alt="Firefly swarm" width="512">
+<img src="docs/images/fireflies.gif" alt="Firefly swarm" width="512">
 
 **Aurora:** curtains of northern lights waving over a pine treeline.
 
-<img src="images/aurora.png" alt="Aurora" width="512">
+<img src="docs/images/aurora.gif" alt="Aurora" width="512">
 
 **Jellyfish:** glowing jellyfish that pulse upward on the beat.
 
-<img src="images/jelly.png" alt="Jellyfish" width="512">
+<img src="docs/images/jelly.gif" alt="Jellyfish" width="512">
 
 **Ferrofluid:** a glossy black blob whose spikes shoot out with the music.
 
-<img src="images/ferrofluid.png" alt="Ferrofluid" width="512">
+<img src="docs/images/ferrofluid.gif" alt="Ferrofluid" width="512">
 
 
 ### Patterns and games
 
 **Beat bounce:** balls that land exactly on the beat.
 
-<img src="images/bounce.png" alt="Beat bounce" width="512">
+<img src="docs/images/bounce.gif" alt="Beat bounce" width="512">
 
 **Color grid:** a dance floor, rearranging Mondrian blocks, or ripples.
 
-<img src="images/grid.png" alt="Color grid" width="512">
+<img src="docs/images/grid.gif" alt="Color grid" width="512">
 
 **Life grid:** Conway's Game of Life, seeded and stepped by the beat.
 
-<img src="images/life.png" alt="Life grid" width="512">
+<img src="docs/images/life.gif" alt="Life grid" width="512">
 
 
 ### Clock
 
 **Clock and weather:** the quiet-time clock as a scene of its own.
 
-<img src="images/clock.png" alt="Clock and weather" width="512">
+<img src="docs/images/clock.gif" alt="Clock and weather" width="512">
 
 
 ## Troubleshooting

@@ -4,7 +4,7 @@ A music visualizer for HUB75 LED panels on an [Adafruit MatrixPortal S3](https:/
 (ESP32-S3): two 64x32 panels side by side (128x32) or stacked (64x64). A small sender app on the PC or Mac sends what the
 computer is playing over Wi-Fi (or the USB cable); the display listens to it and draws everything itself.
 
-**[Read the user guide](GUIDE.md)** for setting it up and everything it can do.
+**[Read the user guide](https://achillespdx.github.io/matrixviz/guide.html)** for setting it up and everything it can do, with every scene in motion.
 
 - **37 scenes** in five groups: meters and analyzers (spectrum, VFD meters, VU meters, oscilloscope, analyzer CRT...),
   electric and explosive (lightning storm, beat fireworks, laser show, Tesla spectrum, meteor storm...), journeys

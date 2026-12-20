@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matrixviz user guide</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font: 17px/1.55 system-ui, sans-serif; background: #071019; color: #e6f1f5; max-width: 40em; margin: 2em auto; padding: 0 1.2em; }
+  h1 { margin-bottom: .3em; } h2 { margin-top: 2em; font-size: 1.3em; border-top: 1px solid #1d3340; padding-top: 1em; }
+  h3 { margin-top: 1.6em; font-size: 1.1em; color: #8fd0ff; }
+  a { color: #7cc4ff; } code { background: #0f1f2b; padding: .1em .35em; border-radius: 4px; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #1d3340; padding: .3em .6em; text-align: left; }
+  /* the scenes are recorded at the panels' own pixels: scale them up sharp, never smoothed */
+  img { image-rendering: pixelated; width: 512px; max-width: 100%; height: auto; display: block; margin: .4em 0 1.4em;
+        background: #000; border-radius: 4px; }
+</style></head><body>
+<h1 id="matrixviz-user-guide">matrixviz user guide</h1>
+<p>matrixviz turns an Adafruit MatrixPortal S3 and two 64x32 LED panels into a music visualizer. A small app on your
+computer (the <em>sender</em>) sends it the sound your computer is playing, and the display draws one of 37 scenes from it:
+spectrums, lightning, fireworks, lasers, aurora, and more. Everything is drawn on the display itself.</p>
+<ul>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#installing">Installing</a></li>
+<li><a href="#first-start">First start</a></li>
+<li><a href="#sending-it-your-music">Sending it your music</a></li>
+<li><a href="#the-phone-page">The phone page</a></li>
+<li><a href="#the-buttons-on-the-display">The buttons on the display</a></li>
+<li><a href="#when-its-quiet">When it's quiet</a></li>
+<li><a href="#updates">Updates</a></li>
+<li><a href="#the-scenes">The scenes</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>An <strong>Adafruit MatrixPortal S3</strong> and <strong>two 64x32 HUB75 LED panels</strong>, either side by side (128x32) or stacked
+  (64x64), with a 5 V power supply for the panels.</li>
+<li>A <strong>2.4 GHz Wi-Fi network</strong>. The display and the computer playing the music need to be on the same network (a
+  "guest" network usually keeps devices apart).</li>
+<li>A <strong>Windows PC</strong> or a <strong>Mac</strong> (macOS 14.2 or later) that plays the music. The sender hears everything the
+  computer plays: Spotify, a browser, a game, anything.</li>
+<li>For installing: a computer with <strong>Chrome or Edge</strong> and a <strong>USB-C cable that carries data</strong>.</li>
+</ul>
+<h2 id="installing">Installing</h2>
+<p>Open the web installer at <strong>https://achillespdx.github.io/matrixviz/</strong> in Chrome or Edge, plug the MatrixPortal into
+the computer, click <strong>Install matrixviz</strong>, pick the board and choose Install. It takes about two minutes. Installing
+erases the board first (including any other firmware and its settings).</p>
+<p>If the board already has Adafruit's drag-and-drop installer: double-press the board's RESET button, and drag
+<code>matrixviz.uf2</code> from the <a href="https://github.com/AchillesPDX/matrixviz/releases/latest">latest release</a> onto the <strong>MATRXS3BOOT</strong> drive that appears.</p>
+<h2 id="first-start">First start</h2>
+<p>With no Wi-Fi saved, the display walks you through three steps on its own screen. The two buttons on the board are
+<strong>UP</strong> and <strong>DOWN</strong>.</p>
+<ol>
+<li><strong>Screen layout.</strong> It asks <em>DO THE WORDS READ RIGHT?</em> Press DOWN until the words read the right way round
+   across both panels, then press UP.</li>
+<li><strong>Colors.</strong> It shows three bands labelled RED, GREEN and BLUE. Press DOWN until each band is the color its label
+   says, then press UP. (Many panels have two colors swapped; this fixes it.)</li>
+<li><strong>Wi-Fi.</strong> It becomes a Wi-Fi hotspot called <strong>matrixviz</strong> and shows a QR code. Scan it with your phone's
+   camera (or join the matrixviz network by hand). A setup page opens: pick your network, type its password,
+   optionally give the display a name, and tap Save.</li>
+</ol>
+<p>The display joins your Wi-Fi and shows the address of its phone page, usually <strong>http://matrixviz.local</strong> (or the
+name you gave it, plus <code>.local</code>). If your phone can't open <code>.local</code> addresses, use the numbers shown instead.</p>
+<h2 id="sending-it-your-music">Sending it your music</h2>
+<p><strong>Windows:</strong> download <code>matrixviz-sender.exe</code> from the <a href="https://github.com/AchillesPDX/matrixviz/releases/latest">latest release</a> and open it. It
+installs itself (no administrator needed) and starts with Windows. Windows may say "Windows protected your PC"
+because the app isn't signed: click More info, then Run anyway. If Windows asks about networks, allow private
+networks. Its icon (four little bars) sits in the taskbar by the clock, maybe under the ^ arrow.</p>
+<p><strong>Mac:</strong> download <code>matrixviz-sender-mac.zip</code> from the <a href="https://github.com/AchillesPDX/matrixviz/releases/latest">latest release</a>, open it and drag
+<em>matrixviz sender</em> to Applications. The first time you open it, macOS blocks it because it isn't signed by Apple:
+open System Settings &gt; Privacy &amp; Security, click <strong>Open Anyway</strong> under Security, and confirm. Allow it to find
+devices on your local network and to record this computer's audio (it only listens; nothing is recorded or kept).
+Its icon sits in the menu bar.</p>
+<p>Then play some music: the display starts reacting within a second or two. The sender finds displays on the network
+by itself, and only sends while something is playing.</p>
+<p>Click the sender's icon for its menu:
+- <strong>Status:</strong> whether it's sending, and to which display.
+- <strong>Open (name)'s page:</strong> opens the display's phone page in your browser.
+- <strong>Pause sending.</strong>
+- <strong>Use the USB cable when plugged in</strong> (on by default): see below.
+- <strong>Start with Windows</strong> / <strong>Start at login.</strong>
+- <strong>Uninstall</strong> (Windows), or Quit.</p>
+<p><strong>Poor Wi-Fi? Use the USB cable.</strong> Plug the display into the computer with a USB-C data cable. The sender notices
+it and sends the sound over the cable instead of Wi-Fi, which is completely steady. The display's phone page still
+works over Wi-Fi, and says "over the USB cable" in its status line. Unplug it and the sender goes back to Wi-Fi by itself.
+(A computer's USB port may not supply enough power for full brightness: see the power limit below.)</p>
+<h2 id="the-phone-page">The phone page</h2>
+<p>Open the display's address (such as http://matrixviz.local) on any phone or computer on the same network. It has
+two tabs.</p>
+<h3 id="scenes">Scenes</h3>
+<ul>
+<li><strong>The scene's name</strong>, with <strong>‹ ›</strong> arrows to step through the scenes. Tap the name for the full list, sorted into
+  groups.</li>
+<li><strong>Favorites:</strong> tap the <strong>☆</strong> star next to a scene in the list (or the star beside the brightness, for the scene
+  showing) to mark it. Favorites are listed first.</li>
+<li><strong>Brightness</strong> slider, and <strong>New colors</strong>, which moves the scene to its next color palette.</li>
+<li><strong>Auto-change favorites:</strong> Off, or every 4, 8, 16 or 32 bars. The display moves to the next favorite on the
+  beat. With no favorites marked, it goes through every scene.</li>
+<li><strong>Tune:</strong> each scene's own controls (sliders, switches and choices; each one explains itself). Changes show
+  straight away and are saved for that scene. <strong>Back to the defaults</strong> puts the scene's controls back.</li>
+</ul>
+<p>The line at the top says whether the display hears music, and from which sender.</p>
+<h3 id="settings">Settings</h3>
+<ul>
+<li><strong>When it's quiet:</strong> what the display shows when no music plays (see <a href="#when-its-quiet">When it's quiet</a>):
+  <em>Clock and weather</em>, <em>"Play some music"</em>, or <em>Dark</em>.</li>
+<li><strong>Town or ZIP code</strong> for the weather, <strong>°F/°C</strong>, and <strong>12-hour/24-hour</strong> time.</li>
+<li><strong>Sleep when the PC is off:</strong> the screen goes dark after the sender's computer has been asleep or off for this
+  long, and wakes as soon as it's back. Never, 1, 5, 15 or 30 minutes, or an hour.</li>
+<li><strong>Name:</strong> the display's name and address (letters, digits and dashes). Two displays with the same name: the
+  second one becomes <em>name-2</em>.</li>
+<li><strong>Set up the screen layout</strong> and <strong>Panel colors:</strong> the same as the first-start steps.</li>
+<li><strong>Power limit</strong> and <strong>Run the power test:</strong> the display estimates how much current it draws and dims itself to
+  stay under the limit. The power test finds the right limit for your power supply: the screen gets brighter step
+  by step; press UP on the display at the last step that stays steady (no flicker, no reset). The display leaves
+  Wi-Fi during the test and comes back after it.</li>
+<li><strong>Wi-Fi:</strong> change the network. If the display can't join the new one within about 30 seconds, it goes back to the
+  old one.</li>
+<li><strong>Firmware:</strong> the version, and <strong>Check for updates</strong>.</li>
+<li><strong>Start over:</strong> a factory reset. It clears Wi-Fi and every setting; the display starts like new.</li>
+</ul>
+<h2 id="the-buttons-on-the-display">The buttons on the display</h2>
+<p>The MatrixPortal has two buttons, <strong>UP</strong> and <strong>DOWN</strong>. While a scene is showing:</p>
+<table>
+<thead>
+<tr>
+<th>Press</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UP</td>
+<td>Next scene</td>
+</tr>
+<tr>
+<td>DOWN</td>
+<td>New colors</td>
+</tr>
+<tr>
+<td>Hold UP (1.5 s)</td>
+<td>Opens the menu</td>
+</tr>
+<tr>
+<td>Hold DOWN (1.5 s)</td>
+<td>Wi-Fi setup: the display becomes the <em>matrixviz</em> hotspot again (for a new network)</td>
+</tr>
+</tbody>
+</table>
+<p>In the menu, <strong>UP</strong> moves to the next item, <strong>DOWN</strong> changes it, and <strong>holding UP</strong> closes the menu (it also closes
+by itself after 6 seconds). The items are the brightness, the scene's own controls (DOWN raises each one a step and
+wraps round at the top), <strong>Screen layout</strong>, and <strong>Info</strong>, which shows the display's name and page address.</p>
+<p><strong>Factory reset without a phone:</strong> hold UP while plugging the display in. It counts down for 5 seconds (let go to
+cancel), clears everything, asks you to let go of UP, and starts like new.</p>
+<h2 id="when-its-quiet">When it's quiet</h2>
+<p>About 4 seconds after the music stops, the scene fades into a clock with the weather over a backdrop that follows the
+seasons (frost in winter, petals in spring, fireflies in summer, leaves in autumn), a few holidays, and the weather
+outside (rain, snow, storms, fog). Music brings the scene straight back.</p>
+<p><img src="images/clock.gif" alt="The clock and weather, with Christmas lights" width="512"></p>
+<p>Choose <em>Clock and weather</em> (the default),
+<em>"Play some music"</em> or <em>Dark</em> in Settings.</p>
+<p>The weather comes from <a href="https://open-meteo.com/">Open-Meteo</a> (free, no account) every 15 minutes, for the town or ZIP
+code you give in Settings. The time comes from the internet; the time zone from the weather's location (or from
+your phone, with no town set). The clock can also be picked as a scene of its own, which stays up while music plays.</p>
+<h2 id="updates">Updates</h2>
+<p>The display checks for a new version once a day. When one is out, its phone page shows <strong>Update available</strong> in
+Settings; tap <strong>Install</strong>. It takes about half a minute, the display shows the progress, and your settings stay. A
+damaged download is refused, and the display keeps the version it has.</p>
+<p>Update the sender the same way you installed it: download the new one from the latest release and open it.</p>
+<h2 id="the-scenes">The scenes</h2>
+<p>Recorded from a real display (128x32) playing music: five seconds of each, at the panels' own pixels.</p>
+<h3 id="meters-and-analyzers">Meters and analyzers</h3>
+<p><strong>Spectrum:</strong> bars with falling caps and a rippling reflection, one per band of the music.</p>
+<p><img src="images/spectrum.gif" alt="Spectrum" width="512"></p>
+<p><strong>VFD meters:</strong> an 80s hi-fi display: a segmented spectrum, LO/HI peak meters and a BPM readout, with ghost segments and glow.</p>
+<p><img src="images/vfd.gif" alt="VFD meters" width="512"></p>
+<p><strong>Scrolling spectrum:</strong> the music's history sliding right to left, as a spectrogram, a waveform, or both.</p>
+<p><img src="images/scroller.gif" alt="Scrolling spectrum" width="512"></p>
+<p><strong>VU meters:</strong> two analog needle meters, low and high.</p>
+<p><img src="images/vu.gif" alt="VU meters" width="512"></p>
+<p><strong>Analyzer CRT:</strong> the green screen of old test gear: a swept spectrum analyzer and an X-Y plot of the real sound wave.</p>
+<p><img src="images/crt.gif" alt="Analyzer CRT" width="512"></p>
+<p><strong>Oscilloscope:</strong> the actual sound wave, with phosphor trails.</p>
+<p><img src="images/scope.gif" alt="Oscilloscope" width="512"></p>
+<p><strong>Vector display:</strong> glowing vector lines: a 3D landscape of the spectrum rolling toward you, under a turning wireframe shape.</p>
+<p><img src="images/vector.gif" alt="Vector display" width="512"></p>
+<p><strong>Spectrum shatter:</strong> spectrum bars that burst into shards on the beat and regrow.</p>
+<p><img src="images/shatter.gif" alt="Spectrum shatter" width="512"></p>
+<p><strong>Equalizer city:</strong> each building a band, floors lighting up from the street; beacons on the beat.</p>
+<p><img src="images/city.gif" alt="Equalizer city" width="512"></p>
+<p><strong>Heartbeat monitor:</strong> an ECG trace where every beat is a heartbeat, with a beating heart and BPM.</p>
+<p><img src="images/heart.gif" alt="Heartbeat monitor" width="512"></p>
+<h3 id="electric-and-explosive">Electric and explosive</h3>
+<p><strong>Lightning storm:</strong> rolling clouds, a bolt on each beat, rain with the loudness.</p>
+<p><img src="images/storm.gif" alt="Lightning storm" width="512"></p>
+<p><strong>Beat fireworks:</strong> a burst the instant a beat lands, in many shapes.</p>
+<p><img src="images/fireworks.gif" alt="Beat fireworks" width="512"></p>
+<p><strong>Meteor storm:</strong> meteors timed to hit on the beat, with flash, shockwave and debris.</p>
+<p><img src="images/meteor.gif" alt="Meteor storm" width="512"></p>
+<p><strong>Tesla spectrum:</strong> each band's electric arc crackles as high as it is loud; a bolt jumps across on the beat.</p>
+<p><img src="images/tesla.gif" alt="Tesla spectrum" width="512"></p>
+<p><strong>Laser show:</strong> sweeping laser beams through haze, with a beat strobe; the look changes every few beats (floor fan, corner fans, ceiling, side scanners, spinning circle, scissors, laser sheets).</p>
+<p><img src="images/laser.gif" alt="Laser show" width="512"></p>
+<p><strong>Concert pyro:</strong> flame cannons firing on the beat.</p>
+<p><img src="images/pyro.gif" alt="Concert pyro" width="512"></p>
+<p><strong>Jacob's ladder:</strong> an arc that strikes, climbs the rods with the beat and snaps.</p>
+<p><img src="images/ladder.gif" alt="Jacob's ladder" width="512"></p>
+<p><strong>Plasma globe:</strong> tendrils of electricity reaching for the glass with the music; the beat touches the glass.</p>
+<p><img src="images/plasma.gif" alt="Plasma globe" width="512"></p>
+<p><strong>Shockwave mesh:</strong> a glowing rubber-sheet grid that every beat sends a shockwave through.</p>
+<p><img src="images/mesh.gif" alt="Shockwave mesh" width="512"></p>
+<p><strong>Subwoofer:</strong> a speaker cone pumping with the bass, blasting air on the beat.</p>
+<p><img src="images/sub.gif" alt="Subwoofer" width="512"></p>
+<p><strong>Glitch storm:</strong> a clean spectrum that the beat tears apart with digital glitches.</p>
+<p><img src="images/glitch.gif" alt="Glitch storm" width="512"></p>
+<h3 id="journeys">Journeys</h3>
+<p><strong>Synthwave horizon:</strong> a striped sun, a rushing grid floor and mountains made of the spectrum.</p>
+<p><img src="images/horizon.gif" alt="Synthwave horizon" width="512"></p>
+<p><strong>Warp speed:</strong> star streaks; the bass sets the speed, the beat jumps to light speed.</p>
+<p><img src="images/warp.gif" alt="Warp speed" width="512"></p>
+<p><strong>Night highway:</strong> a drive at night, a street lamp passing on each beat.</p>
+<p><img src="images/highway.gif" alt="Night highway" width="512"></p>
+<p><strong>Neon tunnel:</strong> neon rings rushing past, one per beat.</p>
+<p><img src="images/tunnel.gif" alt="Neon tunnel" width="512"></p>
+<p><strong>Light racers:</strong> neon trails that turn on the beat.</p>
+<p><img src="images/racers.gif" alt="Light racers" width="512"></p>
+<p><strong>Black hole:</strong> a swirling accretion disk around a black hole.</p>
+<p><img src="images/hole.gif" alt="Black hole" width="512"></p>
+<h3 id="nature-and-calm">Nature and calm</h3>
+<p><strong>Music fire:</strong> flames that leap with the music.</p>
+<p><img src="images/inferno.gif" alt="Music fire" width="512"></p>
+<p><strong>Raindrop pond:</strong> every beat drops a stone, every new sound a raindrop; ripples spread and cross.</p>
+<p><img src="images/pond.gif" alt="Raindrop pond" width="512"></p>
+<p><strong>Firefly swarm:</strong> fireflies that flare with their band of the music.</p>
+<p><img src="images/fireflies.gif" alt="Firefly swarm" width="512"></p>
+<p><strong>Aurora:</strong> curtains of northern lights waving over a pine treeline.</p>
+<p><img src="images/aurora.gif" alt="Aurora" width="512"></p>
+<p><strong>Jellyfish:</strong> glowing jellyfish that pulse upward on the beat.</p>
+<p><img src="images/jelly.gif" alt="Jellyfish" width="512"></p>
+<p><strong>Ferrofluid:</strong> a glossy black blob whose spikes shoot out with the music.</p>
+<p><img src="images/ferrofluid.gif" alt="Ferrofluid" width="512"></p>
+<h3 id="patterns-and-games">Patterns and games</h3>
+<p><strong>Beat bounce:</strong> balls that land exactly on the beat.</p>
+<p><img src="images/bounce.gif" alt="Beat bounce" width="512"></p>
+<p><strong>Color grid:</strong> a dance floor, rearranging Mondrian blocks, or ripples.</p>
+<p><img src="images/grid.gif" alt="Color grid" width="512"></p>
+<p><strong>Life grid:</strong> Conway's Game of Life, seeded and stepped by the beat.</p>
+<p><img src="images/life.gif" alt="Life grid" width="512"></p>
+<h3 id="clock">Clock</h3>
+<p><strong>Clock and weather:</strong> the quiet-time clock as a scene of its own.</p>
+<p><img src="images/clock.gif" alt="Clock and weather" width="512"></p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>The display says WAITING FOR MUSIC:</strong> the sender isn't reaching it. Check the sender's icon: <em>Looking for a
+  display</em> means the computer can't see it. Both must be on the same network, and not a guest network. Or use the
+  USB cable.</li>
+<li><strong>The picture stutters or freezes:</strong> the Wi-Fi is weak where the display is. Move it or the router, or send over
+  the USB cable.</li>
+<li><strong>It flickers, dims oddly or restarts when bright:</strong> the power supply can't keep up. Run the power test
+  (Settings) and keep the limit it finds.</li>
+<li><strong>Colors are wrong</strong> (red looks green, and so on): Settings &gt; Panel colors.</li>
+<li><strong>The picture is scrambled or upside down:</strong> Settings &gt; Set up the screen layout.</li>
+<li><strong>Can't open matrixviz.local:</strong> use the address shown on the display after it starts (or the menu's Info item).
+  Some Android phones don't support <code>.local</code> names.</li>
+<li><strong>New Wi-Fi network:</strong> hold DOWN for 1.5 seconds to start the setup hotspot again, or change it in Settings.</li>
+<li><strong>The beat counts half the tempo on fast songs:</strong> above about 150 BPM the display counts every other beat on
+  purpose, which keeps the flashes on real beats.</li>
+<li><strong>Reinstall from scratch:</strong> the web installer works any time, also over firmware that won't start.</li>
+</ul>
+<p><small>matrixviz is free for personal, noncommercial use: see the
+<a href="https://github.com/AchillesPDX/matrixviz/blob/main/LICENSE.md">license</a>.
+<a href="./">The installer</a>.</small></p>
+</body></html>
